@@ -32,6 +32,17 @@
 ### 导出包与兼容性
 - 同步提供 **WebGL（0.2.0，固定 1920×1080 自适配模板，Gzip 压缩）** 与 **Windows 64 位独立试玩版（0.2.0）**。
 
+### WebGL 专项修复（2026-11-29 实机画面/触控排查）
+- **黑边窗口下触控与鼠标偏移修复**：修正 `index.html` `#unity-canvas` CSS 尺寸计算，使 DOM 矩形精确锁定为视口内最大 `16:9` 居中画面（去除 `object-fit: contain` 把黑边计入画布热区导致的坐标拉伸），并添加 `touch-action: none` 防止浏览器手势抢占触控。
+- **WebGL 色彩、法线贴图与画质管线修复**：
+  - 将 WebGL 默认质量档位从 `Mobile`（`RenderScale 0.8`）切换至 `PC`（`RenderScale 1.0`），并将 WebGL 地表细节贴图取消有损 Crunch 压缩以消除绿偏带状条纹。
+  - 修复 `mat_pasture_nrm`、`mat_rock_nrm`、`mat_scree_nrm` 法线贴图缺失 `NormalMap` 导入类型的异常，并将 `HokitikaTerrainProcedural` 在 GLES3/WebGL2 下精简至 9 张采样器以内（避免触及 WebGL2 16 纹理单元上限）。
+  - 针对 Linear 色彩空间下调编辑/飞行场景主方向光与环境光强度，压实机翼/机身金属灰反照率并降低默认高光光滑度（`_Smoothness`），同时校准地表、机场道面、道路及地平线雾效线性色彩系数，消除机身过曝泛白与地面浅灰白斑。
+- **海洋、海岸线与道路闪烁消除**：
+  - 新增专用程序化海洋着色器 `HokitikaOcean.shader` 与 `16×16` 细分海面网格，全程采用世界坐标浮点算术合成海浪并随距离柔和过渡至地平线，彻底消除 `URP/Unlit` FP16 UV 平铺摩尔纹闪烁。
+  - 地表着色器加入水下片元裁剪（`posWS.y < -0.6 discard`）及提升 WebGL 飞行相机近裁剪面至 `2.0 m`，消除海面与水下海底网格及沿海路面的 Z-Fighting 闪烁。
+  - 为 `Assets/link.xml` 添加 `UnityEngine.PhysicsModule` 保留声明，清除 WebGL 控制台 `CapsuleCollider` 裁剪报错。
+
 ---
 
 ## [0.1.0] - 2026-11-20（原 README 更新日志归档）

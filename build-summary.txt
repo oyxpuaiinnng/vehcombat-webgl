@@ -3,8 +3,8 @@ Version: 0.2.0
 Target: WebGL
 Unity: 6000.0.58f2
 Result: Succeeded
-TotalSizeBytes: 148660239
+TotalSizeBytes: 127057113
 TotalErrors: 0
 TotalWarnings: 0
-BuildTimeUtc: 2026-11-29 16:24:31 UTC
+BuildTimeUtc: 2026-11-29 20:36:44 UTC
 Scenes: Assets/Scenes/Edit.unity, Assets/Scenes/Flight.unity, Assets/Scenes/SampleScene.unity, Assets/Scenes/Sandbox.unity

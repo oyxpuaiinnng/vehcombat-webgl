@@ -5,11 +5,18 @@
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
     <title>VeCombat</title>
     <style>
-      html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #101214; }
-      /* 内部渲染固定 1920×1080（默认模板 960×600 的两倍），CSS 等比铺满窗口，避免把画面拉伸变形。 */
+      html, body {
+        margin: 0; padding: 0; width: 100%; height: 100%;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden; background: #101214;
+      }
+      /* 内部渲染固定 1920×1080，DOM 画布尺寸精确锁定为视口内最大 16:9 矩形，避免黑边区域拉伸触控与鼠标命中。 */
       #unity-canvas {
-        display: block; width: 100vw; height: 100vh; object-fit: contain;
+        display: block;
+        width: min(100vw, calc(100vh * 16 / 9));
+        height: min(100vh, calc(100vw * 9 / 16));
         background: #101214; outline: none;
+        touch-action: none;
       }
       #unity-loading {
         position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;

@@ -1,8 +1,10 @@
-Result=Succeeded
-Errors=0
-Warnings=1
-Bytes=71135136
-Duration=00:04:15.1831281
-Development=False
-Scenes=Assets/Scenes/Edit.unity;Assets/Scenes/Flight.unity;Assets/Scenes/SampleScene.unity;Assets/Scenes/Sandbox.unity
-Template=PROJECT:VeCombat
+Product: VeCombat_Demo
+Version: 0.2.0
+Target: WebGL
+Unity: 6000.0.58f2
+Result: Succeeded
+TotalSizeBytes: 148660239
+TotalErrors: 0
+TotalWarnings: 0
+BuildTimeUtc: 2026-11-29 16:24:31 UTC
+Scenes: Assets/Scenes/Edit.unity, Assets/Scenes/Flight.unity, Assets/Scenes/SampleScene.unity, Assets/Scenes/Sandbox.unity

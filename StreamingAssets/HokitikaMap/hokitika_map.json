@@ -1,0 +1,36 @@
+{
+  "name": "Hokitika_Trial_StreamingMap",
+  "world_size_m": 100000.0,
+  "origin_x_m": -50000.0,
+  "origin_z_m": -50000.0,
+  "min_elevation_m": -10.0,
+  "max_elevation_m": 2410.0,
+  "airfield_plateau_y_m": 39.0,
+  "levels": [
+    {
+      "level": 0,
+      "tiles_per_side": 64,
+      "grid_res": 67,
+      "halo": 1
+    },
+    {
+      "level": 1,
+      "tiles_per_side": 32,
+      "grid_res": 35,
+      "halo": 1
+    },
+    {
+      "level": 2,
+      "tiles_per_side": 16,
+      "grid_res": 35,
+      "halo": 1
+    },
+    {
+      "level": 3,
+      "tiles_per_side": 8,
+      "grid_res": 19,
+      "halo": 1
+    }
+  ],
+  "archive_bytes": 40130212
+}

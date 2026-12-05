@@ -22,6 +22,9 @@
 - **WebGL 试飞地形并行预加载与加载进度卡**：
   - 修复 WebGL 单线程下 `AiAircraftBlueprintCache.PrewarmAsync` 后台线程调用风险，将 `HokitikaCoreTerrain` / `HokitikaTerrainPyramid` 转为 `.gzbin` GZip 压缩分发（总下载量从 48.5 MB 降至 22.3 MB）。
   - 进入编辑界面即后台并行预取并解压霍基蒂卡三维地形；若在预加载完成前点击起飞，试飞场景居中显示下载进度卡片，支持随时「跳过地形立即起飞」或「返回编辑 (Esc)」，消除长时间空白蓝屏等待。
+- **WebGL2 URP 渲染管线与叠加相机栈修复**：
+  - 将 WebGL 默认质量切换至基于标准 Forward（非 Forward+ / 非 NativeRenderPass / 无 SSAO MRT）+ LDR 1.0× 分辨率的 `Mobile` 管线，并在 `UniversalRenderPipelineGlobalSettings` 启用 Render Compatibility Mode，彻底消除 `Hidden/CoreSRP/CoreCopy` 报错及切换试飞场景后的 `GL_INVALID_FRAMEBUFFER_OPERATION` 黑/蓝屏死锁。
+  - 修复编辑与试飞场景切换时 `VehCombatUiCamera`、`ArmorEditAnalysisOverlay`、`ShapeHandleOverlayCamera` 未停用或未从主相机 `cameraStack` 移除的问题，并为 `FlightLaunchCoordinator` 添加防重入锁。
 
 ### 多机 AI 编队/空战、弹道反馈与试飞损伤追踪
 - **多机 AI 系统（`VehCombat.Ai`）与试飞模式**：新增平飞、编队与狗斗 AI 大脑（`LevelFlightAi` / `FormationAi` / `DogfightAi`）及制导控制律，支持多机编队与靶机测试。

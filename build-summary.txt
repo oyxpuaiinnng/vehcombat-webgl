@@ -1,11 +1,11 @@
 Product: VeCombat_Demo
-Version: 0.3.0
+Version: 0.3.1
 Target: WebGL
 Unity: 6000.0.58f2
-Output: D:\higher\my own projects\vehcombat\发布版\VeCombat-0.3.0-WebGL
+Output: D:\higher\my own projects\vehcombat\发布版\VeCombat-0.3.1-WebGL
 Result: Succeeded
-TotalSizeBytes: 119825822
-TotalTimeSec: 212.47
+TotalSizeBytes: 119737376
+TotalTimeSec: 447.75
 Warnings: 3
 Errors: 0
 Scenes: Assets/Scenes/Edit.unity, Assets/Scenes/Flight.unity, Assets/Scenes/SampleScene.unity, Assets/Scenes/Sandbox.unity

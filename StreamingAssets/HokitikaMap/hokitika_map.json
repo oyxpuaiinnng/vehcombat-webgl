@@ -1,5 +1,6 @@
 {
   "name": "Hokitika_Trial_StreamingMap",
+  "tier": "Standard",
   "world_size_m": 100000.0,
   "origin_x_m": -50000.0,
   "origin_z_m": -50000.0,

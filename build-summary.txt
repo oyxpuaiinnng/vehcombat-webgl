@@ -4,8 +4,8 @@ Target: WebGL
 Unity: 6000.0.58f2
 Output: D:\higher\my own projects\vehcombat\发布版\VeCombat-0.4.0-WebGL
 Result: Succeeded
-TotalSizeBytes: 133451498
-TotalTimeSec: 316.06
-Warnings: 5
+TotalSizeBytes: 133451846
+TotalTimeSec: 28.08
+Warnings: 0
 Errors: 0
 Scenes: Assets/Scenes/Edit.unity, Assets/Scenes/Flight.unity, Assets/Scenes/SampleScene.unity, Assets/Scenes/Sandbox.unity

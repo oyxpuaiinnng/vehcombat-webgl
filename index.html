@@ -123,6 +123,31 @@
         if (window.webkitAudioContext) { window.webkitAudioContext = PatchedAudioContext; }
       })();
 
+      // 修复 WebGL2 默认帧缓冲（null）传入 FBO 附件枚举（0x8CE0/0x8D00/0x8D20）导致的
+      // WebGL: INVALID_ENUM: invalidateFramebuffer: invalid attachment 刷屏与错误上限告警。
+      (function () {
+        if (typeof WebGL2RenderingContext === "undefined" || !WebGL2RenderingContext.prototype) { return; }
+        var origInv = WebGL2RenderingContext.prototype.invalidateFramebuffer;
+        if (typeof origInv !== "function") { return; }
+        WebGL2RenderingContext.prototype.invalidateFramebuffer = function (target, attachments) {
+          var fbBinding = (target === this.READ_FRAMEBUFFER) ? this.READ_FRAMEBUFFER_BINDING : this.FRAMEBUFFER_BINDING;
+          if (this.getParameter(fbBinding) === null && attachments && attachments.length) {
+            var mapped = [];
+            for (var i = 0; i < attachments.length; i++) {
+              var a = attachments[i];
+              if (a === 0x8CE0) { mapped.push(0x1800); }
+              else if (a === 0x8D00) { mapped.push(0x1801); }
+              else if (a === 0x8D20) { mapped.push(0x1802); }
+              else if (a === 0x821A) { mapped.push(0x1801); mapped.push(0x1802); }
+              else if (a === 0x1800 || a === 0x1801 || a === 0x1802) { mapped.push(a); }
+            }
+            if (mapped.length === 0) { return; }
+            return origInv.call(this, target, mapped);
+          }
+          return origInv.call(this, target, attachments);
+        };
+      })();
+
       // ★ 2026-11-20：自定义 WebGL 模板。
       //   ① 渲染分辨率固定 1920×1080（Unity 默认模板是 960×600，高分屏上明显模糊）；
       //   ② 画布用 CSS 等比铺满窗口（object-fit: contain），保持 16:9 不变形；

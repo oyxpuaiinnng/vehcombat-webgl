@@ -45,6 +45,84 @@
     <div id="unity-warning"></div>
     <button id="unity-fullscreen" title="全屏 / 退出全屏">⛶</button>
     <script>
+      // 阻止浏览器首次用户交互前 Unity WEBAudio 轮询（每 400ms）触发 AudioContext 自动播放警告刷屏；
+      // 首次用户交互后再恢复原生 resume() 调用。
+      (function () {
+        var NativeAudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!NativeAudioContext || !NativeAudioContext.prototype) { return; }
+        var origResume = NativeAudioContext.prototype.resume;
+        if (typeof origResume !== "function") { return; }
+
+        var userGestured = false;
+        var tracked = [];
+        var events = ["pointerdown", "mousedown", "touchstart", "click", "keydown"];
+
+        function detachListeners() {
+          for (var i = 0; i < events.length; i++) {
+            window.removeEventListener(events[i], onUserGesture, true);
+          }
+        }
+
+        function onUserGesture() {
+          if (navigator.userActivation && !navigator.userActivation.isActive) { return; }
+          if (tracked.length === 0) {
+            userGestured = true;
+            detachListeners();
+            return;
+          }
+          for (var i = 0; i < tracked.length; i++) {
+            var ctx = tracked[i];
+            if (!ctx || ctx.state !== "suspended") {
+              if (ctx && ctx.state === "running") {
+                userGestured = true;
+                detachListeners();
+              }
+              continue;
+            }
+            try {
+              var p = origResume.call(ctx);
+              if (p && typeof p.then === "function") {
+                p.then((function (c) {
+                  return function () {
+                    if (c.state === "running") {
+                      userGestured = true;
+                      detachListeners();
+                    }
+                  };
+                })(ctx), function () {});
+              }
+            } catch (e) {}
+          }
+        }
+
+        for (var i = 0; i < events.length; i++) {
+          window.addEventListener(events[i], onUserGesture, { capture: true, passive: true });
+        }
+
+        NativeAudioContext.prototype.resume = function () {
+          if (!userGestured && this.state === "suspended" &&
+              !(navigator.userActivation && navigator.userActivation.isActive)) {
+            return Promise.resolve();
+          }
+          return origResume.apply(this, arguments);
+        };
+
+        function PatchedAudioContext() {
+          var ctx = Reflect.construct(NativeAudioContext, arguments, new.target || PatchedAudioContext);
+          if (tracked.indexOf(ctx) === -1) {
+            tracked.push(ctx);
+          }
+          return ctx;
+        }
+        PatchedAudioContext.prototype = NativeAudioContext.prototype;
+        if (Object.setPrototypeOf) {
+          Object.setPrototypeOf(PatchedAudioContext, NativeAudioContext);
+        }
+
+        if (window.AudioContext) { window.AudioContext = PatchedAudioContext; }
+        if (window.webkitAudioContext) { window.webkitAudioContext = PatchedAudioContext; }
+      })();
+
       // ★ 2026-11-20：自定义 WebGL 模板。
       //   ① 渲染分辨率固定 1920×1080（Unity 默认模板是 960×600，高分屏上明显模糊）；
       //   ② 画布用 CSS 等比铺满窗口（object-fit: contain），保持 16:9 不变形；

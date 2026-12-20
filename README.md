@@ -1,11 +1,17 @@
-# VeCombat v0.4.1（WebGL & Windows 试玩版）
+# VeCombat v0.4.1.1（WebGL & Windows 试玩版）
 
 VeCombat 当前开发版本的在线 WebGL 构建与桌面发布仓库。
 
 - **在线试玩（WebGL）**：https://oyxpuaiinnng.github.io/vehcombat-webgl/
-- **版本下载（Windows 64 位 / 离线 WebGL 压缩包）**：https://github.com/oyxpuaiinnng/vehcombat-webgl/releases/tag/v0.4.1
-- **当前版本**：`v0.4.1`（2026-12-15，Unity 6000.0.58f2 非 Development 构建）
+- **版本下载（Windows 64 位 / 离线 WebGL 压缩包）**：https://github.com/oyxpuaiinnng/vehcombat-webgl/releases/tag/v0.4.1.1
+- **当前版本**：`v0.4.1.1`（2026-12-19，基于 `v0.4.1` 的纯防闪烁热修构建，Unity 6000.0.58f2 非 Development 构建）
 - **更新日志**：完整更新记录见 [CHANGELOG.md](./CHANGELOG.md)
+
+## v0.4.1.1 热修摘要
+
+- **海面 Z-fighting 闪烁修复**：海底地形压低至 `-2.0 m` 并剔除纯海面瓦片，消除高空（AGL 2.3 km+）下海面蓝绿条纹闪烁与近海阶梯状边缘。
+- **机场与双跑道高空闪烁修复**：为 `HokitikaRoad.shader` 增加零纹理平铺叠加与严格深度偏移分层（地形 < 停机坪/滑行道 < RWY 12/30 < RWY 03/21 < 跑道标线），消除 WebGL2 24 位深度精度下的停机坪噪斑。
+- **海岸浅滩、河口与地平线衔接修复**：收紧海岸地形裁剪阈值、为海面与河口增加稳定深度偏移，并统一远景地平线线性雾效淡出至 `farClipPlane = 20000`。
 
 ## v0.4.1 主要更新摘要
 
